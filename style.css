@@ -1,0 +1,130 @@
+/* Reset básico para garantir consistência */
+body, h1, h2, p, footer {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f7f3e8; /* Cor de fundo creme suave */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    /* Padrão sutil de fundo (confetes em SVG) */
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><circle cx="50" cy="50" r="10" fill="rgba(255, 193, 7, 0.5)"/><rect x="20" y="20" width="10" height="10" fill="rgba(233, 30, 99, 0.5)" transform="rotate(45 25 25)"/></svg>'); 
+}
+
+.container {
+    background-color: #ffffff; /* Fundo branco para o conteúdo principal */
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    max-width: 600px;
+    width: 100%;
+    padding: 30px;
+    text-align: center;
+    animation: fadeIn 1.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+header h1 {
+    font-family: 'Pacifico', cursive; /* Fonte divertida */
+    color: #e91e63; /* Cor rosa vibrante */
+    font-size: 2.5em;
+    margin-bottom: 20px;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+.mensagem {
+    margin: 30px 0;
+    padding: 20px;
+    border: 2px dashed #ffc107; /* Borda tracejada amarela */
+    border-radius: 10px;
+}
+
+.mensagem h2 {
+    color: #03a9f4; /* Cor azul claro */
+    font-size: 1.8em;
+    margin-bottom: 15px;
+}
+
+.mensagem p {
+    color: #333;
+    line-height: 1.6;
+    margin-bottom: 10px;
+}
+
+.assinatura {
+    font-weight: bold;
+    font-style: italic;
+    color: #e91e63;
+    margin-top: 20px !important;
+}
+
+/* Estilos para as fotos */
+.galeria-fotos {
+    margin-top: 30px;
+    display: flex; /* Para as fotos ficarem lado a lado (se couber) */
+    flex-wrap: wrap; /* Quebra para a próxima linha se não couber */
+    justify-content: center; /* Centraliza as fotos */
+    gap: 15px; /* Espaço entre as fotos */
+}
+
+.foto-aniversario {
+    width: 150px; /* Largura padrão para as fotos */
+    height: 150px; /* Altura padrão, mantendo proporção com object-fit */
+    object-fit: cover; /* Recorta a imagem para preencher o espaço sem distorcer */
+    border-radius: 10px; /* Cantos arredondados */
+    border: 3px solid #ffc107; /* Borda amarela */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Sombra suave */
+    transition: transform 0.3s ease-in-out; /* Animação ao passar o mouse */
+}
+
+.foto-aniversario:hover {
+    transform: scale(1.05) rotate(2deg); /* Aumenta e gira um pouco ao passar o mouse */
+}
+
+.baloes {
+    font-size: 3em;
+    margin: 20px 0;
+    animation: bounce 1s infinite alternate;
+}
+
+@keyframes bounce {
+    from { transform: translateY(0); }
+    to { transform: translateY(-10px); }
+}
+
+footer p {
+    margin-top: 20px;
+    color: #999;
+    font-size: 0.8em;
+}
+
+/* Ajustes para telas menores */
+@media (max-width: 500px) {
+    header h1 {
+        font-size: 1.8em;
+    }
+    .mensagem h2 {
+        font-size: 1.5em;
+    }
+    .baloes {
+        font-size: 2em;
+    }
+    .foto-aniversario {
+        width: 100px; /* Fotos menores em telas pequenas */
+        height: 100px;
+    }
+}
